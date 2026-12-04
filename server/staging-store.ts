@@ -1,4 +1,4 @@
-import { BlobPreconditionFailedError, get, put } from '@vercel/blob';
+import { BlobPreconditionFailedError, get, head, put } from '@vercel/blob';
 import { randomBytes } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -80,8 +80,14 @@ export async function readStage(room: Room): Promise<VersionedStage> {
 export async function writeStage(room: Room, previous: VersionedStage, state: StageState) {
   const data = JSON.stringify({ ...previous.data, state });
   if (blobEnabled()) {
+    const path = blobPath(room);
+    // The storage API issues the ETag used for conditional writes. Confirm that
+    // the room we read before fetching it still matches the uncached read after it.
+    const metadata = await head(path);
+    const latest = await readBlob(room);
+    if (!metadata.etag || !latest || latest.data.state.revision !== previous.data.state.revision || latest.data.secret !== previous.data.secret) return false;
     try {
-      await put(blobPath(room), data, { ...privateBlobOptions, ifMatch: previous.version });
+      await put(path, data, { ...privateBlobOptions, ifMatch: metadata.etag });
       return true;
     } catch (error) {
       if (error instanceof BlobPreconditionFailedError) return false;
