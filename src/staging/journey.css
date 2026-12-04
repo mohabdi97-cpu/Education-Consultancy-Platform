@@ -1,0 +1,33 @@
+.stage-journey { display: grid; gap: 15px; min-inline-size: 0; }
+.journey-actions-card, .journey-panel {
+  background: var(--bw-surface, #fffdf9) !important;
+  border-color: var(--bw-border, #e9e3dc) !important;
+  border-radius: 15px !important;
+  min-inline-size: 0;
+}
+.journey-actions-card { background: #f4eefb !important; border-color: #e5daef !important; padding: 16px !important; }
+.journey-actions-head, .journey-panel-title { display: flex; align-items: center; gap: 11px; }
+.journey-actions-head h3, .journey-panel-title h3 { font-size: 16px !important; line-height: 1.3 !important; }
+.journey-icon { display: grid; place-items: center; inline-size: 34px; block-size: 34px; flex: 0 0 34px; border-radius: 9px; color: #594085; background: #ece2f6; }
+.journey-actions { margin-block-start: 12px; display: flex; flex-wrap: wrap; gap: 7px; }
+.journey-actions button { white-space: normal; block-size: auto; min-block-size: 34px; text-align: start; }
+.journey-panel { padding: 14px 15px !important; }
+.journey-panel-title > :last-child:not(h3) { margin-inline-start: auto; }
+.journey-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.journey-group ul { margin: 12px 0 0; padding: 0; list-style: none; }
+.journey-line { display: grid; grid-template-columns: 19px minmax(0, 1fr) minmax(0, max-content); gap: 7px; align-items: start; padding: 7px 1px; border-block-start: 1px solid var(--bw-border, #e9e3dc); }
+.journey-line.active { color: #60458b; }
+.journey-check { color: #948ca1; padding-block-start: 2px; }
+.journey-check.done { color: #327253; }
+.journey-line-body { display: grid; }
+.journey-line-note, .journey-line time, .journey-note { color: var(--bw-muted, #696579); font-size: 11.5px; overflow-wrap: anywhere; }
+.journey-line time { padding-block-start: 1px; text-align: end; }
+.journey-note { margin-block-start: 9px; }
+.journey-metrics { margin: 11px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; list-style: none; }
+.journey-metrics > div { padding: 8px 9px; border-radius: 8px; background: #f6f3ee; }
+.journey-metrics dt { font-size: 11px; color: var(--bw-muted, #696579); }
+.journey-metrics dd { margin: 1px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.stage-step-form { display: grid; gap: 13px; padding: 4px 20px 18px; }
+.stage-step-footer { display: flex; justify-content: end; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 730px) { .journey-groups { grid-template-columns: 1fr; } }
+@media (max-width: 390px) { .journey-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

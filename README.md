@@ -1,29 +1,29 @@
-# Bridgeway education consultancy
+# Bridgeway staging
 
-Bridgeway is a presentation prototype for managing international student applications. It uses React, TypeScript, Vite and Meta's Astryx design system. The interface switches between English and Arabic with right-to-left layout.
+Staging adds a server-backed case workspace to Bridgeway's React, TypeScript and Astryx codebase. It uses fictional identities and two seeded cases for the EN Education walkthrough. Anyone with access to the staging site can select a demo account. Use fictional notes and references in this workspace.
 
-## Run locally
+## Run and test
 
 Use Node.js 24 and pnpm 10.
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm test
 pnpm dev
 pnpm build
 ```
 
-## Presentation walkthrough
+The local server uses SQLite in `.bridgeway/staging.sqlite`. Set `BRIDGEWAY_STAGING_DB` to isolate test runs. Vercel uses a connected **private** Blob store, with either `BLOB_STORE_ID` and built-in OIDC or `BLOB_READ_WRITE_TOKEN`. The function only supports local SQLite outside Vercel. Writes use a revision check in SQLite and an ETag check in Blob to avoid losing simultaneous updates.
 
-1. Open **Applications** in the staff workspace and select **Layla Hassan**. A transcript request is open.
-2. Switch to **Student**, open the document request, and select **Use sample file**. The request changes to received, and the staff view shows the same document metadata.
-3. Switch back to **Staff**, record the external university submission, then record a successful decision.
-4. Record the initial deposit and the CAS or school visa invitation. The placement becomes confirmed when both checks are recorded.
-5. Open **Students** to onboard a fictional applicant, **Course catalogue** to maintain programmes, and **Notifications** to see admissions events and deadline reminders. The language switch is in the header.
+Deploy this branch in a separate Vercel project. Connect only the staging project's private store. The default URL is the main showcase. Add `?demo=qa` to use a separate seeded workspace for rehearsal and testing.
 
-## Demo boundary
+## Walkthrough
 
-Use fictional input and sample files. Role switching is for the presentation, and data is stored in the current browser. File actions store metadata only. The app records external submissions and payment status as workflow events. The demo computes seven-day in-app reminders while open. It simulates the email preference without sending email.
+1. **Handoff.** Open the university case as Sarah Mitchell. Hand an action to Omar Rahman with a date and note. Switch to Omar, open the handoff, and mark it complete. Switch back to Sarah to see the actor, completion time and history.
+2. **University.** Switch to Layla Hassan and attach the sample transcript. As Sarah, review documents, record an external submission reference, and record the offer. As Layla, accept the offer. As Sarah, record the deposit, the CAS or invitation, and the separate visa outcome. As Layla, confirm arrival. As Finance, record a commission invoice and a partial receipt. The case stays completed while the commission remains outstanding.
+3. **English and homestay.** As Mariam Saleh, complete onboarding and attach the sample passport. As qualified officer Reem Malik, take ownership, review documents, record submission and offer, and record safeguarding. As Mariam, accept the offer and request a homestay. As Willow Homestay, quote, then switch back to Mariam to accept the quote and decline pickup. As Reem, record the visa exemption. As Willow, confirm the booking and check-in details. As Mariam, confirm arrival. As Finance, record a supplier invoice. As Reem, request a booking change, then as Willow reconfirm it. Finance can now see the adjusted supplier balance.
+4. **Override.** As Nadia Khan, set a case to Completed with a reason. The calculated status, remaining actions and evidence stay visible and the audit records who changed it. Clear the override to restore the calculated display.
 
-Production use requires authentication, server-side case permissions, persistent storage for records and files, audit and retention controls, scheduled delivery, and decisions on Dropbox migration and officer sign-off. The prototype needs no keys, database or external service accounts.
+The demo uses named accounts and server-enforced case permissions, along with sample document records and simulated finance references. Institution submission, identity checks, messaging and cash movement are represented by staff actions. The app does not send external messages or process payments. The staging rules treat arrival as part of automatic completion and require the qualified officer for safeguarding. Confirm these workflow rules and provision production identity, storage and communications with the owner before live data is collected.
 
-[Reference inspection](REFERENCE-INSPECTION.md)
+[Original prototype reference inspection](REFERENCE-INSPECTION.md)
