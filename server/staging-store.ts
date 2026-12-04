@@ -3,8 +3,8 @@ import { randomBytes } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { seedState } from '../src/staging/fixtures';
-import type { StageState } from '../src/staging/types';
+import { seedState } from '../src/staging/fixtures.ts';
+import type { StageState } from '../src/staging/types.ts';
 
 export type Room = 'showcase' | 'qa';
 export interface SavedStage {

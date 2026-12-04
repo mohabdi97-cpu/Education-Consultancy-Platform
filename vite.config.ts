@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { stagingApi } from './server/staging-api';
+import stagingApi from './server/staging-api.ts';
 
 export default defineConfig({
   plugins: [

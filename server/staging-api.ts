@@ -1,9 +1,9 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { canViewCase, viewCase, applyCommand } from '../src/staging/domain';
-import { people } from '../src/staging/fixtures';
-import { steps, type Command, type Person, type Snapshot, type StageState } from '../src/staging/types';
-import { MissingStagingStorage, readStage, writeStage, type Room } from './staging-store';
+import { canViewCase, viewCase, applyCommand } from '../src/staging/domain.ts';
+import { people } from '../src/staging/fixtures.ts';
+import { steps, type Command, type Person, type Snapshot, type StageState } from '../src/staging/types.ts';
+import { MissingStagingStorage, readStage, writeStage, type Room } from './staging-store.ts';
 
 type Request = IncomingMessage & { body?: unknown };
 const maxBody = 8_192;
@@ -106,7 +106,7 @@ function parseCommand(value: unknown): Command | null {
   }
 }
 
-export async function stagingApi(request: Request, response: ServerResponse) {
+export default async function stagingApi(request: Request, response: ServerResponse) {
   const room: Room = new URL(request.url ?? '/', 'https://bridgeway.invalid').searchParams.get('room') === 'qa' ? 'qa' : 'showcase';
   try {
     if (request.method === 'GET') {

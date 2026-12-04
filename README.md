@@ -15,7 +15,7 @@ pnpm build
 
 The local server uses SQLite in `.bridgeway/staging.sqlite`. Set `BRIDGEWAY_STAGING_DB` to isolate test runs. Vercel uses a connected **private** Blob store, with either `BLOB_STORE_ID` and built-in OIDC or `BLOB_READ_WRITE_TOKEN`. The function only supports local SQLite outside Vercel. Writes use a revision check in SQLite and an ETag check in Blob to avoid losing simultaneous updates.
 
-Deploy this branch in a separate Vercel project. Connect only the staging project's private store. The default URL is the main showcase. Add `?demo=qa` to use a separate seeded workspace for rehearsal and testing.
+Deploy this branch in a separate Vercel project and connect the staging project's private store. The configured `pnpm run vercel-build` command builds the Vite frontend and packages the self-contained `/api/staging` function in `.vercel/output`. The default URL is the main showcase. Add `?demo=qa` to use a separate seeded workspace for rehearsal and testing.
 
 ## Walkthrough
 
