@@ -1,6 +1,6 @@
-# Bridgeway staging
+# EN Education staging
 
-Staging adds a server-backed case workspace to Bridgeway's React, TypeScript and Astryx codebase. It uses fictional identities and two seeded cases for the EN Education walkthrough. Anyone with access to the staging site can select a demo account. Use fictional notes and references in this workspace.
+EN Education staging is a case workspace built with React, TypeScript and Astryx. It uses fictional identities and two seeded cases for the walkthrough. Anyone with access to the staging site can select a demo account. Use fictional notes and references in this workspace.
 
 ## Run and test
 

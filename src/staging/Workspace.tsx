@@ -33,9 +33,11 @@ type WorkspaceProps = {
   children: (item: CaseView) => ReactNode;
 };
 
+const brandName = 'EN Education';
+
 const labels = {
   en: {
-    brand: 'Bridgeway', environment: 'Staging', tagline: 'Education consultancy',
+    environment: 'Staging', tagline: 'Education consultancy',
     signInTitle: 'Choose a demo account', signInCaption: 'Each account sees the cases and actions available to its role.',
     demoCaption: 'Follow a fictional student from their first enquiry to arrival and settlement.',
     switchActor: 'Switch account', signOut: 'Sign out', switchLanguage: 'Switch to Arabic',
@@ -70,7 +72,7 @@ const labels = {
     staffGroup: 'Staff', portalGroup: 'Student and provider accounts',
   },
   ar: {
-    brand: 'بريدجواي', environment: 'بيئة الاختبار', tagline: 'للاستشارات التعليمية',
+    environment: 'بيئة الاختبار', tagline: 'للاستشارات التعليمية',
     signInTitle: 'اختر حساباً تجريبياً', signInCaption: 'يعرض كل حساب الحالات والإجراءات المتاحة لدوره.',
     demoCaption: 'تابع رحلة طالب افتراضي من أول استفسار حتى الوصول والتسوية.',
     switchActor: 'تبديل الحساب', signOut: 'تسجيل الخروج', switchLanguage: 'التبديل إلى الإنجليزية',
@@ -144,10 +146,10 @@ function LocaleButton({ locale, onLocale }: Pick<WorkspaceProps, 'locale' | 'onL
 }
 
 function Brand({ t }: { t: Copy }) {
-  return <div className="bridgeway-brand" aria-label={t.brand}>
+  return <div className="bridgeway-brand">
     <span className="brand-mark"><Icon icon={GraduationCap} size="lg" /></span>
     <span className="brand-text">
-      <strong className="brand-name">{t.brand}</strong>
+      <strong className="brand-name" dir="ltr" lang="en">{brandName}</strong>
       <span className="brand-caption">{t.tagline}</span>
     </span>
   </div>;
@@ -184,7 +186,7 @@ function SignIn({ snapshot, locale, onLocale, onSignIn, busy, message }: Omit<Wo
     <div className="stage-login-frame">
       <div className="stage-login-brand">
         <span className="brand-mark"><Icon icon={GraduationCap} size="lg" /></span>
-        <h1>{t.brand}</h1>
+        <h1><bdi dir="ltr" lang="en">{brandName}</bdi></h1>
         <Badge variant="purple" label={t.environment} />
         <p>{t.demoCaption}</p>
       </div>
